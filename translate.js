@@ -17,7 +17,7 @@ const rl = readline.createInterface({ input, output });
 const wordToDefine = await rl.question("Enter the word you want to define: ");
 
 // Prompt user for the language
-const targetLanguage = await rl.question("Enter the language or dialectfor translation: ");
+const targetLanguage = await rl.question("Enter the language or dialect for translation: ");
 console.log('\n');
 
 // Close the readline interface
@@ -38,7 +38,7 @@ const definitionResponse = await model.invoke(definitionPromptValue);
 const originalContent = definitionResponse.content;
 console.log(originalContent);
 
-const translationTemplate = "You are a translator. The user will provide a definition and a sentence.\n1. Find the sentence within the provided text.\n2. Translate ONLY the sentence into " + targetLanguage + ".\n3. Respond with ONLY the translated sentence.";
+const translationTemplate = "You are a translator. The user will provide a definition and a sentence.\n1. Find the sentence within the provided text.\n2. Translate ONLY the sentence into " + targetLanguage + ".\n3. Respond with ONLY the translated sentence.\n4. Highlight the translated and defined word.";
 
 const translationPromptTemplate = ChatPromptTemplate.fromMessages([
   ["system", translationTemplate],
